@@ -27,9 +27,7 @@ jobs:
         mv MainActivity.java app/src/main/java/com/example/remalarm/
         mv AlarmService.java app/src/main/java/com/example/remalarm/
         mv AndroidManifest.xml app/src/main/
-        echo "rootProject.name = 'RemAlarm'" > settings.gradle
-        echo "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8" > gradle.properties
-        echo "android.useAndroidX=true" >> gradle.properties
+      
 
     - name: Build with Gradle
       run: |

@@ -1,4 +1,5 @@
 package com.example.remalarm;
+
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -51,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
         startBtn.setOnClickListener(v -> {
             String timeStr = timeInput.getText().toString();
             if (timeStr.isEmpty()) {
-                Toast.makeText(this, "Введите время!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Введите время!", Toast.LENGTH_SHORT).show();
                 return;
             }
             try {
@@ -69,16 +70,16 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-                Intent intent = new Intent(this, AlarmService.class);
-                PendingIntent pendingIntent = PendingIntent.getService(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Intent intent = new Intent(MainActivity.this, AlarmService.class);
+                PendingIntent pendingIntent = PendingIntent.getService(MainActivity.this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                 if (alarmManager != null) {
                     alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);
                 }
-                Toast.makeText(this, "Будильник установлен на " + timeStr, Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, "Будильник установлен на " + timeStr, Toast.LENGTH_LONG).show();
 
             } catch (Exception e) {
-                Toast.makeText(this, "Неверный формат времени!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Неверный формат времени!", Toast.LENGTH_SHORT).show();
             }
         });
     }

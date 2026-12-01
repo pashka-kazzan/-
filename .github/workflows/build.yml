@@ -49,7 +49,8 @@ jobs:
     - name: Package APK
       run: |
         cd app/build
-        aapt package -f -M ../src/main/AndroidManifest.xml -S ../src/main/res -I ../../sdk/android.jar -F app.unaligned.apk -J gen
+        mkdir -p gen
+        aapt package -f -M ../src/main/AndroidManifest.xml -S ../src/main/res -I ../../sdk/android.jar -F app.unaligned.apk -J gen -R ../src/main/res/values/themes.xml
         cd classes
         zip -r ../app.unaligned.apk classes.dex
         cd ..

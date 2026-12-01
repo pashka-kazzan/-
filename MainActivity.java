@@ -16,32 +16,34 @@ import java.util.Calendar;
 public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState); final Context context = this;
+        super.onCreate(savedInstanceState);
         
-        LinearLayout layout = new LinearLayout(this);
+        final Context context = this;
+
+        LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(50, 50, 50, 50);
         layout.setBackgroundColor(0xFF121212);
 
-        TextView title = new TextView(this);
+        TextView title = new TextView(context);
         title.setText("🚂 REM Будильник");
         title.setTextSize(24);
         title.setTextColor(0xFFBB86FC);
         title.setPadding(0, 0, 0, 50);
         layout.addView(title);
 
-        TextView desc = new TextView(this);
+        TextView desc = new TextView(context);
         desc.setText("Введите время пробуждения (ЧЧ:ММ):");
         desc.setTextColor(0xFFE0E0E0);
         layout.addView(desc);
 
-        EditText timeInput = new EditText(this);
+        EditText timeInput = new EditText(context);
         timeInput.setHint("07:30");
         timeInput.setTextColor(0xFFE0E0E0);
         timeInput.setHintTextColor(0xFF808080);
         layout.addView(timeInput);
 
-        Button startBtn = new Button(this);
+        Button startBtn = new Button(context);
         startBtn.setText("Установить будильник");
         startBtn.setBackgroundColor(0xFFBB86FC);
         startBtn.setTextColor(0xFF000000);
@@ -52,7 +54,7 @@ public class MainActivity extends AppCompatActivity {
         startBtn.setOnClickListener(v -> {
             String timeStr = timeInput.getText().toString();
             if (timeStr.isEmpty()) {
-                Toast.makeText(MainActivity.this, "Введите время!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Введите время!", Toast.LENGTH_SHORT).show();
                 return;
             }
             try {
@@ -70,17 +72,17 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-                Intent intent = new Intent(MainActivity.this, AlarmService.class);
-                PendingIntent pendingIntent = PendingIntent.getService(MainActivity.this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Intent intent = new Intent(context, AlarmService.class);
+                PendingIntent pendingIntent = PendingIntent.getService(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                 if (alarmManager != null) {
                     alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);
                 }
-                Toast.makeText(MainActivity.this, "Будильник установлен на " + timeStr, Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "Будильник установлен на " + timeStr, Toast.LENGTH_LONG).show();
 
             } catch (Exception e) {
-                Toast.makeText(MainActivity.this, "Неверный формат времени!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Неверный формат времени!", Toast.LENGTH_SHORT).show();
             }
         });
     }
-}
+                                                                       }

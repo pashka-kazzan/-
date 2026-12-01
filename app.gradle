@@ -1,4 +1,9 @@
-plugins {
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}plugins {
     id 'com.android.application'
 }
 android {
@@ -18,4 +23,10 @@ android {
 }
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
+}
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
 }

@@ -1,5 +1,6 @@
 package com.example.remalarm;
 
+import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -10,10 +11,9 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import java.util.Calendar;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,24 +29,14 @@ public class MainActivity extends AppCompatActivity {
         title.setText("🚂 REM Будильник");
         title.setTextSize(24);
         title.setTextColor(0xFFBB86FC);
-        title.setPadding(0, 0, 0, 50);
         layout.addView(title);
-
-        TextView desc = new TextView(context);
-        desc.setText("Введите время пробуждения (ЧЧ:ММ):");
-        desc.setTextColor(0xFFE0E0E0);
-        layout.addView(desc);
 
         EditText timeInput = new EditText(context);
         timeInput.setHint("07:30");
-        timeInput.setTextColor(0xFFE0E0E0);
-        timeInput.setHintTextColor(0xFF808080);
         layout.addView(timeInput);
 
         Button startBtn = new Button(context);
         startBtn.setText("Установить будильник");
-        startBtn.setBackgroundColor(0xFFBB86FC);
-        startBtn.setTextColor(0xFF000000);
         layout.addView(startBtn);
         
         setContentView(layout);
@@ -85,4 +75,4 @@ public class MainActivity extends AppCompatActivity {
             }
         });
     }
-                                                                       }
+}

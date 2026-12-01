@@ -22,7 +22,6 @@ jobs:
     - name: Prepare folders
       run: |
         mkdir -p app/src/main/java/com/example/remalarm
-        mkdir -p app/src/main/res/values
         mv MainActivity.java app/src/main/java/com/example/remalarm/
         mv AlarmService.java app/src/main/java/com/example/remalarm/
         mv AndroidManifest.xml app/src/main/
@@ -49,7 +48,8 @@ jobs:
     - name: Package APK
       run: |
         cd app/build
-        aapt package -f -M ../src/main/AndroidManifest.xml -S ../src/main/res -I ../../sdk/android.jar -F app.unaligned.apk
+        mkdir -p gen
+        aapt package -f -M ../src/main/AndroidManifest.xml -I ../../sdk/android.jar -F app.unaligned.apk -J gen
         cd classes
         zip -r ../app.unaligned.apk classes.dex
         cd ..

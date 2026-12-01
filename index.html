@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>REM Будильник</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --primary: #bb86fc;
+            --text: #e0e0e0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: var(--surface);
+            padding: 24px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            margin-top: 50px;
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+        input[type="time"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c2c2c;
+            border: 1px solid #3c3c3c;
+            border-radius: 8px;
+            color: var(--text);
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:active { opacity: 0.8; }
+        .btn-start {
+            background-color: var(--primary);
+            color: #000;
+        }
+        .status-box {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: #2c2c2c;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+        .status-text {
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚂 REM Будильник</h1>
+        
+        <label>Время пробуждения (HH:MM)</label>
+        <input type="time" id="wake_time" required>
+        
+        <button type="button" class="btn btn-start" id="startBtn" onclick="setAlarm()">Сплю (Запустить)</button>
+
+        <div class="status-box">
+            <div class="status-text" id="statusText">Ожидание</div>
+        </div>
+    </div>
+
+    <script>
+        let wakeTime = null;
+        let alarmInterval = null;
+
+        function setAlarm() {
+            const timeInput = document.getElementById('wake_time').value;
+            if (!timeInput) {
+                alert("Пожалуйста, выберите время!");
+                return;
+            }
+
+            const now = new Date();
+            const [hours, minutes] = timeInput.split(':');
+            let target = new Date();
+            target.setHours(hours, minutes, 0, 0);
+
+            if (target < now) {
+                target.setDate(target.getDate() + 1); // Если время прошло, ставим на завтра
+            }
+
+            document.getElementById('statusText').innerText = "Будильник установлен на " + timeInput;
+            document.getElementById('startBtn').innerText = "Идет сон...";
+            document.getElementById('startBtn').disabled = true;
+
+            // Очищаем старый интервал, если был
+            if (alarmInterval) clearInterval(alarmInterval);
+
+            // Проверяем время каждую секунду
+            alarmInterval = setInterval(() => {
+                const currentTime = new Date();
+                if (currentTime >= target) {
+                    clearInterval(alarmInterval);
+                    ringAlarm();
+                }
+            }, 1000);
+        }
+
+        function ringAlarm() {
+            document.getElementById('statusText').innerText = "ПРОБУЖДЕНИЕ! 🚂";
+            document.getElementById('startBtn').innerText = "Остановить";
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('startBtn').onclick = () => location.reload();
+
+            // Воспроизводим звук (системный)
+            const audio = new Audio('https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg');
+            audio.loop = true;
+            audio.play().catch(e => {
+                // Если браузер блокирует звук, показываем вибрацию
+                if (navigator.vibrate) navigator.vibrate([1000, 500, 1000, 500, 1000]);
+            });
+
+            // Вибрация
+            if (navigator.vibrate) {
+                navigator.vibrate([1000, 500, 1000, 500, 1000, 500, 1000]);
+            }
+
+            // Показываем уведомление
+            if (Notification.permission === "granted") {
+                new Notification("REM Будильник", { body: "Пора вставать!" });
+            }
+        }
+
+        // Запрашиваем разрешение на уведомления при запуске
+        if (Notification.permission !== "granted") {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+  </html>

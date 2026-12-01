@@ -27,11 +27,10 @@ jobs:
         mv MainActivity.java app/src/main/java/com/example/remalarm/
         mv AlarmService.java app/src/main/java/com/example/remalarm/
         mv AndroidManifest.xml app/src/main/
-      
 
     - name: Build with Gradle
       run: |
-        gradle wrapper
+        gradle wrapper --gradle-version 8.2
         ./gradlew assembleDebug
 
     - name: Upload APK

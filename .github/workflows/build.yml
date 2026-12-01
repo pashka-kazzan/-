@@ -19,22 +19,45 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Prepare Android Project Structure
+    - name: Prepare folders
       run: |
         mkdir -p app/src/main/java/com/example/remalarm
         mkdir -p app/src/main/res/values
-        mv app.gradle app/build.gradle
         mv MainActivity.java app/src/main/java/com/example/remalarm/
         mv AlarmService.java app/src/main/java/com/example/remalarm/
         mv AndroidManifest.xml app/src/main/
+        mv app.gradle app/
 
-    - name: Build with Gradle
+    - name: Download Android SDK tools
       run: |
-        gradle wrapper --gradle-version 8.2
-        ./gradlew assembleDebug
+        sudo apt-get update
+        sudo apt-get install -y aapt zipalign apksigner
+        # Скачиваем android.jar для компиляции
+        mkdir -p sdk
+        wget https://github.com/Sable/android-platforms/raw/master/android-34/android.jar -O sdk/android.jar
+
+    - name: Compile Java to Class
+      run: |
+        javac -d app/build/classes -cp sdk/android.jar app/src/main/java/com/example/remalarm/*.java
+
+    - name: Convert Class to DEX
+      run: |
+        # Скачиваем d8 (конвертер в dex)
+        wget https://dl.google.com/android/repository/build-tools_r34-linux.zip
+        unzip build-tools_r34-linux.zip
+        cd android-14
+        ./d8 --lib ../sdk/android.jar --output ../app/build/classes ../app/build/classes/com/example/remalarm/*.class
+
+    - name: Package APK
+      run: |
+        aapt package -f -M app/src/main/AndroidManifest.xml -S app/src/main/res -I sdk/android.jar -F app/build/app.unaligned.apk app/build/classes
+        cd app/build
+        zip -r app.unaligned.apk classes.dex
+        zipalign -f 4 app.unaligned.apk app-aligned.apk
+        apksigner sign --ks my-release-key.jks --ks-pass pass:password --out app-debug.apk app-aligned.apk
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: RemAlarm-APK
-        path: app/build/outputs/apk/debug/app-debug.apk
+        path: app/build/app-debug.apk

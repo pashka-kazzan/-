@@ -22,21 +22,52 @@ public class MainActivity extends Activity {
 
         LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(50, 50, 50, 50);
-        layout.setBackgroundColor(0xFF121212);
+        layout.setPadding(50, 100, 50, 50); // Отступы: слева, сверху, справа, снизу
+        layout.setBackgroundColor(0xFF121212); // Темный фон
+        layout.setLayoutParams(new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT
+        ));
 
         TextView title = new TextView(context);
         title.setText("🚂 REM Будильник");
-        title.setTextSize(24);
+        title.setTextSize(28);
         title.setTextColor(0xFFBB86FC);
+        title.setPadding(0, 0, 0, 50);
         layout.addView(title);
+
+        TextView desc = new TextView(context);
+        desc.setText("Введите время пробуждения (ЧЧ:ММ):");
+        desc.setTextSize(16);
+        desc.setTextColor(0xFFE0E0E0);
+        desc.setPadding(0, 0, 0, 20);
+        layout.addView(desc);
 
         EditText timeInput = new EditText(context);
         timeInput.setHint("07:30");
+        timeInput.setTextColor(0xFFE0E0E0);
+        timeInput.setHintTextColor(0xFF808080);
+        timeInput.setBackgroundColor(0xFF2C2C2C);
+        timeInput.setPadding(30, 30, 30, 30);
+        LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        inputParams.setMargins(0, 0, 0, 40);
+        timeInput.setLayoutParams(inputParams);
         layout.addView(timeInput);
 
         Button startBtn = new Button(context);
         startBtn.setText("Установить будильник");
+        startBtn.setTextSize(18);
+        startBtn.setBackgroundColor(0xFFBB86FC);
+        startBtn.setTextColor(0xFF000000);
+        startBtn.setPadding(0, 30, 0, 30);
+        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        startBtn.setLayoutParams(btnParams);
         layout.addView(startBtn);
         
         setContentView(layout);
@@ -75,4 +106,4 @@ public class MainActivity extends Activity {
             }
         });
     }
-}
+                    }

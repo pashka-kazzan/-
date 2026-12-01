@@ -48,12 +48,13 @@ jobs:
 
     - name: Package APK
       run: |
-        aapt package -f -M app/src/main/AndroidManifest.xml -S app/src/main/res -I sdk/android.jar -F app/build/app.unaligned.apk app/build/classes
-        cd app/build/classes
+        cd app/build
+        aapt package -f -M ../src/main/AndroidManifest.xml -S ../src/main/res -I ../../sdk/android.jar -F app.unaligned.apk -J gen
+        cd classes
         zip -r ../app.unaligned.apk classes.dex
-        cd ../..
-        zipalign -f 4 app/build/app.unaligned.apk app/build/app-aligned.apk
-        apksigner sign --ks my-release-key.jks --ks-pass pass:password --out app/build/app-debug.apk app/build/app-aligned.apk
+        cd ..
+        zipalign -f 4 app.unaligned.apk app-aligned.apk
+        apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --out app-debug.apk app-aligned.apk
 
     - name: Upload APK
       uses: actions/upload-artifact@v4

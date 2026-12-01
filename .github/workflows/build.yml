@@ -32,7 +32,6 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y aapt zipalign apksigner
-        # Скачиваем android.jar для компиляции
         mkdir -p sdk
         wget https://github.com/Sable/android-platforms/raw/master/android-34/android.jar -O sdk/android.jar
 
@@ -42,7 +41,6 @@ jobs:
 
     - name: Convert Class to DEX
       run: |
-        # Скачиваем d8 (конвертер в dex)
         wget https://dl.google.com/android/repository/build-tools_r34-linux.zip
         unzip build-tools_r34-linux.zip
         cd android-14
@@ -51,10 +49,11 @@ jobs:
     - name: Package APK
       run: |
         aapt package -f -M app/src/main/AndroidManifest.xml -S app/src/main/res -I sdk/android.jar -F app/build/app.unaligned.apk app/build/classes
-        cd app/build
-        zip -r app.unaligned.apk classes.dex
-        zipalign -f 4 app.unaligned.apk app-aligned.apk
-        apksigner sign --ks my-release-key.jks --ks-pass pass:password --out app-debug.apk app-aligned.apk
+        cd app/build/classes
+        zip -r ../app.unaligned.apk classes.dex
+        cd ../..
+        zipalign -f 4 app/build/app.unaligned.apk app/build/app-aligned.apk
+        apksigner sign --ks my-release-key.jks --ks-pass pass:password --out app/build/app-debug.apk app/build/app-aligned.apk
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
